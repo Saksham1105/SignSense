@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignSense – Real-Time ASL to Text</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+</head>
+<body>
+
+  <!-- ── Navbar ──────────────────────────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-icon">🤟</span>
+      <span class="nav-title">SignSense</span>
+      <span class="nav-tag">ASL to Text</span>
+    </div>
+    <div class="nav-right">
+      <div class="status-pill loading" id="statusPill">
+        <span class="status-dot"></span>
+        <span id="statusText">Initialising…</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ────────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <h1>Sign Language, <span class="gradient-text">Understood.</span></h1>
+    <p class="hero-sub">Real-time ASL fingerspelling recognition powered by your trained neural network. No internet required after loading.</p>
+  </section>
+
+  <!-- ── Main App ─────────────────────────────────────────────────────────── -->
+  <main class="app-container">
+
+    <!-- LEFT: Camera + Detection -->
+    <section class="left-panel">
+
+      <div class="camera-card">
+        <div class="camera-header">
+          <span class="card-label">📷 Live Camera</span>
+          <button class="toggle-btn active" id="toggleCamBtn">⏹ Stop</button>
+        </div>
+        <div class="video-wrapper">
+          <video id="cameraFeed" autoplay muted playsinline></video>
+          <div class="cam-corners"></div>
+          <div class="no-camera hidden" id="noCameraMsg">
+            <div class="no-cam-icon">📷</div>
+            <p>Camera is off</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detection readout -->
+      <div class="detection-card">
+        <div class="det-row">
+          <div>
+            <div class="det-label">Detected Sign</div>
+            <div class="det-sign" id="detectedSign">–</div>
+          </div>
+          <div class="det-right">
+            <div class="det-label">Frame</div>
+            <div class="frame-status" id="frameMode">Idle</div>
+          </div>
+        </div>
+
+        <div class="conf-section">
+          <div class="conf-meta">
+            <span class="det-label">Confidence</span>
+            <span class="conf-pct" id="confidenceText">0%</span>
+          </div>
+          <div class="conf-track">
+            <div class="conf-fill" id="confidenceFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ASL Command Reference -->
+      <div class="command-card">
+        <div class="card-label mb8">ASL Commands</div>
+        <div class="cmd-grid">
+          <div class="cmd-item"><span class="cmd-sign">✌️</span><span>SPACE</span></div>
+          <div class="cmd-item"><span class="cmd-sign">👍</span><span>DELETE</span></div>
+          <div class="cmd-item"><span class="cmd-sign">✊</span><span>CLEAR</span></div>
+          <div class="cmd-item"><span class="cmd-sign">🤙</span><span>SPEAK</span></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT: Text Output -->
+    <section class="right-panel">
+
+      <!-- Current Word -->
+      <div class="text-card">
+        <div class="text-card-head">
+          <span class="card-label">Current Word</span>
+          <span class="badge" id="wordLengthBadge">0 letters</span>
+        </div>
+        <div class="word-display" id="wordDisplay">
+          <span class="cursor"></span>
+        </div>
+      </div>
+
+      <!-- Sentence -->
+      <div class="text-card sentence-card">
+        <div class="text-card-head">
+          <span class="card-label">Sentence</span>
+          <span class="badge" id="wordCountBadge">0 words</span>
+        </div>
+        <div class="sentence-display" id="sentenceDisplay"><b>
+          Your sentence will appear here…
+        </b></div>
+      </div>
+
+      <!-- Suggestions -->
+      <div class="suggestions-card">
+        <div class="card-label mb8">💡 Suggestions</div>
+        <div class="suggestions-list" id="suggestionsList">
+          <span class="sugg-empty">Start signing a word…</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions-row">
+        <button class="action-btn primary" id="speakBtn">🔊 Speak</button>
+        <button class="action-btn"         id="copyBtn">📋 Copy</button>
+        <button class="action-btn danger"  id="clearBtn">🗑 Clear</button>
+      </div>
+
+      <!-- Stats bar -->
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-val" id="statLetters">0</span>
+          <span class="stat-lbl">Letters</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-val" id="statWords">0</span>
+          <span class="stat-lbl">Words</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-val" id="statSigns">0</span>
+          <span class="stat-lbl">Signs</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-val" id="statModel">–</span>
+          <span class="stat-lbl">Model</span>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ── Footer ───────────────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <p>SignSense &copy; 2025 &nbsp;·&nbsp; Final Year Project &nbsp;·&nbsp; ASL Fingerspelling Recognition</p>
+    <p class="footer-sub">Built with MediaPipe Hands + Neural Network Inference &nbsp;·&nbsp; No data leaves your device</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
