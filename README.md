@@ -1,4 +1,4 @@
-# 🤟 SignSense – Complete Package
+# 🤟 SignSense – Complete Package - V.1
 
 Real-time ASL Fingerspelling to Text.  
 Includes the **website** + the full **training pipeline** in one folder.
