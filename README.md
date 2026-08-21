@@ -5,6 +5,14 @@ Includes the **website** + the full **training pipeline** in one folder.
 
 ---
 
+## 👨‍💻 Author
+
+**Saksham Raj Singh Chauhan**  
+Computer Science & Engineering — AI & ML  
+GitHub: [@Saksham1105](https://github.com/Saksham1105)
+
+---
+
 ## 📁 Folder Structure
 
 ```
