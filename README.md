@@ -23,10 +23,9 @@ SignSense/
 │   ├── js/
 │   │   ├── commands.js
 │   │   ├── detector.js
-│   │   ├── handDetector.js
-│   │   ├── neuralNet.js
-│   │   ├── predictor.js
+│   │   ├── inference.js
 │   │   ├── preprocess.js
+│   │   ├── predictor.js
 │   │   ├── sentenceBuilder.js
 │   │   ├── speech.js
 │   │   └── suggestions.js
@@ -61,7 +60,7 @@ Then open:
 http://localhost:8000
 ```
 
-The repository contains the website-side model and browser assets required by the current implementation. If the local MediaPipe runtime reports a missing WASM asset, add the required `hands_solution_simd_wasm_bin.wasm` file under `website/libs/` from the MediaPipe package used by the project.
+The current browser implementation uses the MediaPipe runtime from the configured CDN location, so an active network connection may be required when MediaPipe assets have not already been cached by the browser.
 
 ## Training pipeline
 
@@ -175,6 +174,7 @@ Do not commit local environments, caches, editor artifacts, or generated Python 
 - Recognition quality depends on camera framing and lighting
 - Mobile performance and layout may be lower than desktop
 - The current project uses a custom browser inference path rather than an official TF.js LayersModel
+- MediaPipe runtime assets are loaded from the configured CDN path
 
 ## Academic documentation note
 
