@@ -29,7 +29,7 @@
   <!-- ── Hero ────────────────────────────────────────────────────────────── -->
   <section class="hero">
     <h1>Sign Language, <span class="gradient-text">Understood.</span></h1>
-    <p class="hero-sub">Real-time ASL fingerspelling recognition powered by your trained neural network. No internet required after loading.</p>
+    <p class="hero-sub">Real-time ASL fingerspelling recognition powered by your trained neural network.</p>
   </section>
 
   <!-- ── Main App ─────────────────────────────────────────────────────────── -->
@@ -77,15 +77,16 @@
         </div>
       </div>
 
-      <!-- ASL Command Reference -->
+      <!-- Gesture reference -->
       <div class="command-card">
-        <div class="card-label mb8">ASL Commands</div>
+        <div class="card-label mb8">Gesture Commands</div>
         <div class="cmd-grid">
           <div class="cmd-item"><span class="cmd-sign">✌️</span><span>SPACE</span></div>
           <div class="cmd-item"><span class="cmd-sign">👍</span><span>DELETE</span></div>
-          <div class="cmd-item"><span class="cmd-sign">✊</span><span>CLEAR</span></div>
-          <div class="cmd-item"><span class="cmd-sign">🤙</span><span>SPEAK</span></div>
+          <div class="cmd-item"><span class="cmd-sign">✊</span><span>CLEAR*</span></div>
+          <div class="cmd-item"><span class="cmd-sign">🤙</span><span>SPEAK*</span></div>
         </div>
+        <small class="card-note">* Clear and Speak are application controls, not classes in the current trained model.</small>
       </div>
 
     </section>
@@ -110,9 +111,9 @@
           <span class="card-label">Sentence</span>
           <span class="badge" id="wordCountBadge">0 words</span>
         </div>
-        <div class="sentence-display" id="sentenceDisplay"><b>
+        <div class="sentence-display" id="sentenceDisplay">
           Your sentence will appear here…
-        </b></div>
+        </div>
       </div>
 
       <!-- Suggestions -->
